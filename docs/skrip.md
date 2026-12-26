@@ -73,4 +73,4 @@ Setiap baris memuat `v` (versi bentuk, sekarang 1) dan `type`. Peristiwa penutup
 - Berkas rahasia tidak dibaca, dan rahasia yang dikenali di isi berkas selalu disamarkan sebelum dikirim ke model.
 - Tes proyek hanya jalan bila perintahnya diizinkan lewat `--allow` atau pernah kamu setujui di chat.
 - Selalu ditolak: menjalankan perintah di luar sandbox, tool MCP yang belum kamu beri "Selalu" di chat, dan situs yang tidak kamu sebut di pesan atau tidak muncul di hasil pencarian.
-- Perintah yang perlu izin ditolak kecuali kamu sebut di `--allow`, misalnya `--allow "npm install"`. Yang di chat tidak menawarkan "Selalu", seperti menghapus dengan `rm` atau `node -e`, tetap ditolak walau disebut di sana.
+- Perintah yang perlu izin ditolak kecuali kamu sebut di `--allow`, misalnya `--allow "npm install"`. Izin itu tidak mencakup `npm install nama-paket`, yang harus disebut sendiri. Yang di chat tidak menawarkan "Selalu", seperti menghapus dengan `rm` atau `node -e`, tetap ditolak walau disebut di sana.
