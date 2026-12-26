@@ -2,7 +2,7 @@
 
 Isi chat, termasuk kode yang dibaca agent, dikirim ke GripHub Router dan penyedia modelnya. Tanpa itu, model tidak bisa bekerja. GripHub Code sendiri tidak punya server lain dan tidak melacak pemakaian.
 
-Halaman ini menjelaskan yang dilakukan program di repo ini, per 25 Desember 2026. Penyimpanan di router dan penyedia model diatur pihak masing-masing; lihat [yang belum bisa dipastikan](#yang-belum-bisa-dipastikan).
+Halaman ini menjelaskan yang dilakukan program di repo ini, per 26 Desember 2026 (`griphub` 0.4.1 dan app 0.2.1). Penyimpanan di router dan penyedia model diatur pihak masing-masing; lihat [yang belum bisa dipastikan](#yang-belum-bisa-dipastikan).
 
 > **In short:** your chat, including the code the agent reads, is sent to GripHub Router and its model providers. GripHub Code has no other server and no usage tracking. Chats, settings and memory stay in `~/.griphub-code` on your device. What the router and the providers keep is listed below as an open question.
 
@@ -55,13 +55,15 @@ Semuanya di `~/.griphub-code`, kecuali yang disebut lain:
 - **Simpanan saldo dan daftar model.**
 - **Log galat:** kunci disamarkan.
 - **Kunci API:** di keychain bila ada, selain itu di berkas yang hanya bisa dibaca akunmu.
+- **Gambar dan berkas yang dikirim dari HP:** di server, paling lama tujuh hari.
+- **Layanan server:** daftar HP yang tersambung dan log tanpa isi chat, perintah, atau nama berkas.
 - **Keluaran perintah yang panjang:** di folder sementara sistem, `griphub-code-<id akun>`.
 
 Menghapus: `/delete` untuk satu chat, `griphub logout` untuk kunci, dan `rm -rf ~/.griphub-code` untuk semuanya. Yang sudah dikirim tidak ikut terhapus.
 
 ## App Android
 
-App berhubungan dengan servermu lewat SSH, tanpa perantara, juga untuk notifikasi. Selain itu ia hanya membuka GitHub untuk memeriksa versi baru, paling sering sekali sehari dan bisa dimatikan, dan situs yang kamu buka sendiri: gambar dari internet di jawaban baru dimuat setelah diketuk. Foto yang kamu kirim dibuat ulang di HP, jadi lokasi dan data kameranya tidak ikut. Salinan chat disimpan di HP dan tidak ikut cadangan Android. Catatan galat app tetap di HP sampai kamu menyalinnya sendiri.
+Chat dan kunci API ada di servermu, bukan di app, jadi yang ditulis di atas berlaku untuk server itu. App berhubungan dengan servermu lewat SSH, tanpa perantara, juga untuk notifikasi. Selain itu ia hanya membuka GitHub untuk memeriksa versi baru, paling sering sekali sehari dan bisa dimatikan, dan situs yang kamu buka sendiri: gambar dari internet di jawaban baru dimuat setelah diketuk. Foto yang kamu kirim dibuat ulang di HP, jadi lokasi dan data kameranya tidak ikut. Salinan chat disimpan di HP dan tidak ikut cadangan Android. Catatan galat app tetap di HP sampai kamu menyalinnya sendiri.
 
 ## Laporan masalah
 

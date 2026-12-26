@@ -1,6 +1,6 @@
 # Panduan GripHub Code
 
-GripHub Code (perintah `griphub`) adalah agent coding di terminal yang memakai GripHub Router. Satu kunci GripHub untuk semua model. 1 kredit = Rp 300.
+GripHub Code (perintah `griphub`) adalah agent coding yang memakai GripHub Router. Satu kunci untuk semua model. 1 kredit = Rp 300.
 
 ## Di terminal
 
@@ -9,7 +9,8 @@ GripHub Code (perintah `griphub`) adalah agent coding di terminal yang memakai G
 | `griphub` | Buka chat di folder ini |
 | `griphub "pesan"` | Buka chat dan langsung kirim |
 | `griphub -c`, `griphub -r` | Lanjutkan chat terakhir, atau pilih |
-| `griphub -p "pesan"` | Sekali jalan tanpa layar, untuk skrip. Pilihan: `--json`, `--allow "<perintah>"`, `--max-credits <n>`, `--max-turns <n>`, `--no-session` |
+| `griphub -p "pesan"` | Sekali jalan tanpa layar, untuk skrip. Pilihan: `--json`, `--allow "<perintah>"`, `--max-credits <n>`, `--max-turns <n>`, `--no-session`. Yang perlu izin ditolak |
+| `--model <id>`, `--thinking <tingkat>`, `--trust` | Untuk sekali buka: model (`auto` = Pintar), tingkat berpikir, percayai folder |
 | `griphub login`, `griphub logout` | Simpan atau hapus kunci. Kunci juga dibaca dari `GRIPHUB_API_KEY` |
 | `griphub key rotate` | Ganti kunci. Kunci lama mati di semua perangkat |
 | `griphub balance`, `griphub models` | Saldo dan daftar model. `models` juga menyebut kemampuannya. `--json` untuk skrip |
@@ -76,27 +77,27 @@ Tombol: `Enter` kirim (saat agent bekerja: mengarahkan sekarang), `Tab` antre sa
 - Aturan untuk satu proyek ditulis di `AGENTS.md` di folder proyek dan selalu dibaca.
 - Skill diletakkan di `.agents/skills/<nama>/SKILL.md` di proyek, atau dipasang dengan `griphub skill add`. Panggil dengan `/skill:<nama>`.
 
-## Menyambung dengan HP
+## Menyambung dengan app GripHub
 
-Untuk app GripHub di HP: agent di server (VPS), atau app mode HP dengan sinkron GitHub.
+Untuk app **GripHub**: agent di server (VPS), atau app mode HP dengan sinkron GitHub. App **GripHub Code** ada di bagian berikutnya.
 
 | Perintah | Guna |
 |---|---|
-| `griphub pair` | Mendaftarkan mesin ini ke agent di server. ghc membuat kunci SSH khusus dan menampilkan satu baris untuk ditempel di terminal server di app; baris itu mencetak kode `griphubcode1:` yang ditempel balik. Kode `griphub1:` dari skrip pemasangan server juga diterima. `--lupakan` menghapus sambungannya |
-| `griphub attach` | Melanjutkan chat yang terbuka di server dari terminal. Agent server versi sekarang melayani satu perangkat: HP terputus selama kamu di sini (ditanyakan dulu, `--takeover` melewatinya), dan bisa mengambil alih lagi dengan Take over. Keluar tidak menghentikan agent. Perintah di dalamnya: `/chats`, `/buka <nomor>`, `/stop`, `/keluar` |
+| `griphub pair` | Mendaftarkan mesin ini ke agent di server. Tempel satu baris yang ditampilkan di terminal server di app; baris itu mencetak kode `griphubcode1:` yang ditempel balik. Kode `griphub1:` dari skrip pemasangan server juga diterima. `--lupakan` menghapus sambungannya |
+| `griphub attach` | Melanjutkan chat yang terbuka di server dari terminal. HP terputus selama kamu di sini (ditanyakan dulu, `--takeover` melewatinya), dan bisa kembali dengan Take over. Keluar tidak menghentikan agent. Perintah di dalamnya: `/chats`, `/buka <nomor>`, `/stop`, `/keluar` |
 | `griphub pull` | Mengambil chat dari server menjadi chat baru di sini, bersama perubahan kode yang belum di-commit. Folder yang kotor atau di commit lain mendapat worktree baru |
-| `griphub send server` | Mengirim chat terakhir di folder ini dan perubahan kodenya ke server. Chat muncul di daftar chat app tanpa memutus HP |
+| `griphub send server` | Mengirim chat terakhir di folder ini dan perubahan kodenya ke server. Chat muncul di app tanpa memutus HP |
 | `griphub pull --hp`, `griphub send hp` | Lewat repo privat `griphub-sync` milik app mode HP. Selalu chat baru; chat di HP tidak diubah. Sebutkan repo sekali dengan `--repo pemilik/griphub-sync` |
 
 Yang tidak pernah ikut: kunci API, token, kunci SSH, setelan, berkas rahasia (`.env` dan sejenisnya). Rahasia di dalam chat ditanyakan dulu: kirim, samarkan, atau batal. `attach` tidak memakai kunci API mesin ini; agent di server memakai kredit seperti biasa.
 
 ## Layanan untuk app GripHub Code di HP
 
-Chat jalan di server walau terminal ditutup, dan bisa dibuka dari HP lewat SSH. App Android-nya, `griphub-code.apk`, ada di GitHub Releases repo ini begitu terbit; di perangkat lain pakai `griphub server coba`. App memberi tahu kalau butuh griphub yang lebih baru (`griphub update`). Ini terpisah dari app GripHub di bagian sebelumnya.
+Chat jalan di server walau terminal ditutup, dan bisa dibuka dari HP lewat SSH. App Android-nya, `griphub-code.apk`, ada di GitHub Releases repo `seseegy/ghc`; cara memakainya di `docs/app.md` di repo itu. App terpisah dari app GripHub di bagian sebelumnya, dan memberi tahu kalau butuh griphub yang lebih baru.
 
 | Perintah | Guna |
 |---|---|
-| `griphub server` | Memasang dan menyalakan layanan. Tanpa root: dijaga systemd milik pengguna, atau crontab bila systemd tidak ada. Kalau perlu langkah admin, perintahnya ditampilkan |
+| `griphub server` | Memasang dan menyalakan layanan. Tanpa root, dijaga systemd atau crontab. Kalau perlu langkah admin, perintahnya ditampilkan |
 | `griphub server status`, `log` | Versi, memori, chat yang terbuka, HP yang tersambung, galat terakhir. Lognya tidak memuat isi chat |
 | `griphub server atur [giliran\|chat\|diam] <angka>` | Giliran yang boleh bekerja bersamaan, chat yang boleh terbuka di memori, dan menit sebelum chat yang diam ditutup dari memori. Bawaannya menurut memori server. `atur perintah nyala` mengizinkan `!` dari HP, `atur bypass nyala` mode Bypass |
 | `griphub server berhenti` | Mematikan layanan sampai `griphub server` dijalankan lagi, juga setelah restart |
@@ -124,4 +125,4 @@ Satu chat hanya ditulis satu tempat pada satu saat. Selama HP sedang bekerja di 
 - Tes gagal karena sandbox: matikan "Sandbox untuk perintah agent" di `/settings`, atau izinkan saat ditanya.
 - Agent terlalu sering bertanya: pilih "Selalu" untuk perintah yang kamu percaya.
 - Terminal tanpa Unicode atau warna: atur "Simbol" dan "Tema" di `/settings`.
-- Belum ada: sinkron chat antar perangkat, layar pembaca khusus, dan Windows tanpa WSL.
+- Belum ada: mode pembaca layar, app iOS, paket npm, dan Windows tanpa WSL.

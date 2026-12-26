@@ -2,6 +2,8 @@
 
 Izin di GripHub Code adalah pertanyaan sebelum tindakan berisiko, **bukan pagar keamanan**. Lapisan keduanya adalah sandbox, bila tersedia di perangkatmu.
 
+**Isi:** [Pemeriksa perintah](#pemeriksa-perintah) · [Keputusan pengguna](#keputusan-pengguna) · [Sandbox](#sandbox) · [Kunci API](#kunci-api) · [Undo](#yang-tidak-dilindungi-undo) · [Batas kredit](#batas-kredit) · [Isi folder proyek](#isi-folder-proyek) · [Web](#web) · [Rahasia](#rahasia-di-isi-berkas) · [MCP dan skill](#server-mcp-dan-skill) · [Pekerjaan latar](#pekerjaan-latar-ingatan-dan-ekspor) · [Layanan dan HP](#layanan-dan-hp) · [Pemasang](#pemasang)
+
 ## Pemeriksa perintah
 
 Perintah diurai seperti bash membacanya, lalu setiap bagian dinilai. Yang tidak dikenali atau tidak bisa diurai penuh selalu ditanyakan.
@@ -72,7 +74,7 @@ Bawaannya 50 kredit per chat, bisa diubah atau dimatikan pengguna; setelan dari 
 
 ## Isi folder proyek
 
-Skill dan setelan dari repo baru dipakai setelah foldernya dipercaya, dan ditanyakan lagi bila isinya berubah. `AGENTS.md` dan `CLAUDE.md` selalu dibaca tanpa ditanya: isinya bisa mengarahkan agent, tetapi tidak bisa mengubah izin. MCP, hook, dan ekstensi proyek tidak pernah dijalankan.
+Skill, setelan, dan server MCP dari repo baru dipakai setelah foldernya dipercaya, dan ditanyakan lagi bila isinya berubah. `AGENTS.md` dan `CLAUDE.md` selalu dibaca tanpa ditanya: isinya bisa mengarahkan agent, tetapi tidak bisa mengubah izin. Setelan proyek hanya bisa mengatur model, tingkat berpikir, ringkas otomatis, bahasa jawaban, batas per chat, dan perintah tes. Hook dan ekstensi proyek tidak pernah dijalankan.
 
 ## Web
 

@@ -1,5 +1,9 @@
 App Android untuk GripHub Code. Chat berjalan di servermu, dan dibuka dari HP lewat SSH.
 
+**Yang baru di 0.2.1**
+
+- **Mode Bypass per chat**: agent tidak bertanya sama sekali. Mati sampai kamu mengizinkannya di server dengan `griphub server atur bypass nyala`, dan selalu diminta kunci layar HP.
+
 **Yang baru di 0.2.0**
 
 - **Notifikasi** saat agent menunggu izin, selesai, atau gagal. Yang ringan bisa dijawab langsung dari sana.
@@ -15,7 +19,7 @@ App Android untuk GripHub Code. Chat berjalan di servermu, dan dibuka dari HP le
 **Cara memasang**
 
 1. Pasang `griphub-code.apk`. Perlu Android 7.0 ke atas dengan prosesor arm64. Kalau sudah punya versi sebelumnya, pasang di atasnya: chat dan sambungannya tetap ada.
-2. Di server, jalankan `griphub update`. Tanpa itu app tetap jalan, tetapi sebagian fitur baru menunggu.
+2. Di server, jalankan `griphub update`. Tanpa itu app tetap jalan, tetapi sebagian fitur baru menunggu. Mode Bypass butuh `griphub` 0.4.1.
 3. Baru pertama kali: jalankan `griphub server` dan `griphub hp` di server, pindai kodenya dari app, samakan empat katanya, lalu setujui di server.
 
 APK sebelum 24 Desember 2026 memakai kunci lain, jadi harus dihapus dulu.

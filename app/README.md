@@ -1,6 +1,12 @@
 # App GripHub Code
 
-App Android yang membuka chat di server lewat SSH. Server menjalankannya dari `griphub hp`; kerjanya tetap di server.
+App Android yang membuka chat di server lewat SSH. HP disambungkan dengan `griphub hp`; kerjanya tetap di server.
+
+Halaman ini untuk yang mengerjakan app. Cara memakainya ada di [panduan app](../docs/app.md).
+
+## Menjalankan
+
+Flutter 3.50.4, sama dengan yang dipakai CI. Layanan server dibangun dulu dari akar repo dengan `npm ci --ignore-scripts` dan `npm run build`.
 
 ```
 flutter pub get
@@ -19,8 +25,11 @@ Tes yang memakai server menyalakan `test/fixtures/panggung-app.ts`: layanan sung
 | `lib/sambungan` | SSH, sambung ulang, dan pairing. Berjalan di isolate; `jalur_ssh.dart` satu-satunya yang mengenal dartssh2 |
 | `lib/data` | SQLite: salinan chat dan kotak keluar |
 | `lib/keadaan` | Pesan menjadi keadaan, lalu menjadi barang yang digambar |
-| `lib/bagian`, `lib/layar`, `lib/rupa` | Tampilan |
-| `android/.../id/griphub/code` | Kunci di chip, kamera, kabar jaringan, tautan |
+| `lib/bagian`, `lib/layar`, `lib/rupa` | Tampilan. Data bentuk Nempel di `lib/rupa/nempel_bentuk.dart` dibuat `npm run nempel` dari [`nempel/bentuk.json`](../nempel/bentuk.json) |
+| `lib/bahasa` | Semua teks, Indonesia dan Inggris |
+| `android/.../id/griphub/code` | Kunci di chip, kamera, kabar jaringan, tautan, notifikasi, widget, galeri, dan berkas |
+| `test` | Tes per layar dan alur. `test/emas` berisi gambar acuan setiap layar, dan empat di antaranya tampil di README |
+| `integration_test`, `ci` | Uji di emulator, kunci tanda tangan, dan pemeriksaan sebelum rilis |
 
 ## Yang berbeda dari rencana
 
@@ -44,5 +53,7 @@ Tes yang memakai server menyalakan `test/fixtures/panggung-app.ts`: layanan sung
 ## Rilis
 
 `app/ci/kunci.sh` membuat kunci tanda tangan, sekali saja, oleh pemilik repo. Tag `app-v<versi>` menjalankan semua tes, membangun APK, dan menyiapkan draf di GitHub Releases. Pemilik repo yang menerbitkannya.
+
+Sebelum menandai: naikkan `version` di `pubspec.yaml` dan perbarui [CATATAN-RILIS.md](CATATAN-RILIS.md). Isinya menjadi catatan di GitHub Releases dan tampil di layar "Yang baru" di app. Kalau fiturnya butuh `griphub` yang lebih baru, terbitkan paket itu ke `main` lebih dulu.
 
 Catatan galat yang disalin dari HP dibaca dengan `flutter symbolize` dan artefak `simbol` dari build yang sama.
