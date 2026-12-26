@@ -1,12 +1,36 @@
 # GripHub Code (ghc): rancangan produk
 
-Coding agent di terminal, khusus untuk GripHub Router. Rancangan per 22 Desember 2026; belum ada kode produk.
+Coding agent di terminal, khusus untuk GripHub Router. Rancangan per 22 Desember 2026, ditulis sebelum ada kode.
+
+> **Ini rancangan awal, bukan panduan.** Produknya sudah ada: `griphub` 0.4.1 dan app Android 0.2.1 (26 Desember 2026). Untuk memakainya, baca [README](README.md), [panduan](docs/panduan.md), [panduan app](docs/app.md), dan [mode skrip](docs/skrip.md). Isi rancangan dibiarkan seperti aslinya supaya alasannya tetap terbaca; yang berubah dikumpulkan di bawah ini.
 
 Dokumen ini mencakup fitur sampai sub-fitur, tampilan TUI, pemakaian API, keamanan, sinkronisasi dengan app Android GripHub AI Agent, dan urutan pengerjaan. Dasarnya empat hal: kode app GripHub, uji langsung ke GripHub Router, bedah CLI lain (OpenCode, Codex, Gemini CLI, pi, Crush, Kilo, dan lainnya), serta prototipe kecil.
 
 **Cara membaca tanda:** **(uji)** sudah dijalankan. **(usulan)** adalah pilihan rancangan. **(belum diuji)** perlu dibuktikan sebelum diandalkan.
 
-**Isi:** [1 Ringkasan](#1-ringkasan) · [2 Keputusan](#2-keputusan-yang-perlu-diambil) · [3 Arsitektur](#3-arsitektur) · [4 Peta fitur](#4-peta-fitur) · [5 Desain TUI](#5-desain-tui) · [6 Perintah dan tombol](#6-perintah-dan-tombol) · [7 API dan biaya](#7-api-griphub-dan-biaya) · [8 Keamanan](#8-keamanan-dan-izin) · [9 Mode skrip dan CI](#9-mode-skrip-dan-ci) · [10 Data dan setelan](#10-data-dan-setelan) · [11 Sinkron dengan app](#11-sinkron-dengan-app-android) · [12 Pelajaran](#12-pelajaran-dari-cli-lain) · [13 Tahap](#13-tahap-pengerjaan) · [14 Risiko](#14-risiko) · [Lampiran](#lampiran-a-tabel-model)
+**Isi:** [Yang sekarang berbeda](#yang-sekarang-berbeda) · [1 Ringkasan](#1-ringkasan) · [2 Keputusan](#2-keputusan-yang-perlu-diambil) · [3 Arsitektur](#3-arsitektur) · [4 Peta fitur](#4-peta-fitur) · [5 Desain TUI](#5-desain-tui) · [6 Perintah dan tombol](#6-perintah-dan-tombol) · [7 API dan biaya](#7-api-griphub-dan-biaya) · [8 Keamanan](#8-keamanan-dan-izin) · [9 Mode skrip dan CI](#9-mode-skrip-dan-ci) · [10 Data dan setelan](#10-data-dan-setelan) · [11 Sinkron dengan app](#11-sinkron-dengan-app-android) · [12 Pelajaran](#12-pelajaran-dari-cli-lain) · [13 Tahap](#13-tahap-pengerjaan) · [14 Risiko](#14-risiko) · [Lampiran](#lampiran-a-tabel-model)
+
+---
+
+## Yang sekarang berbeda
+
+| Bagian | Di rancangan | Sekarang |
+|---|---|---|
+| 1, 3 | pi 1.10.0, dengan fitur ghc sebagai ekstensi dan TUI pi | pi 1.11.0 dipakai sebagai mesin agent. Seluruh layar dibuat sendiri |
+| 3.1 | Tanpa layanan latar | Terminal tetap satu proses. `griphub server` bisa dipasang supaya chat tetap jalan dan dibuka dari HP |
+| 3.4 | Tiga paket | Ditambah `packages/server`, `app` (Flutter), dan `nempel`. Susunannya di [README](README.md#isi-repo) |
+| 4.2, 10.2 | Tanpa batas per sesi | 50 kredit per chat, bisa diubah atau dimatikan |
+| 4.13 | Tanpa maskot dan animasi hias | Ada [Nempel](docs/rencana-nempel.md), yang bentuknya menunjukkan pekerjaan agent. Bisa diam lewat setelan Animasi |
+| 5.7 | Panel samping di layar lebar | Tidak dibuat |
+| 5.13 | `--screen-reader` | Belum ada |
+| 6.1 | `griphub devices` | `griphub perangkat` untuk HP. Ditambah `server`, `hp`, dan `pair` |
+| 6.3 | Panah untuk pesan sebelumnya | Panah menggulir chat; pesan sebelumnya dengan `Ctrl+P` |
+| 6.2 | Daftar perintah awal | Ditambah antara lain `/prompt`, `/queue`, `/pin`, `/delete`, `/copy`, `/init`, `/skills`, `/mcp`, dan `/export` |
+| 9 | Contoh keluaran JSON | Bentuk yang berlaku di [mode skrip](docs/skrip.md) |
+| 11 | HP lewat app GripHub | `attach`, `send`, dan `pull` dibuat sesuai rancangan. Selain itu GripHub Code punya app Android sendiri. Perubahan app GripHub di 11.6 belum dikerjakan |
+| 13 | Tahap 0 sampai 4 | Tahap 0 sampai 3 selesai di sisi ghc. Tahap 4 belum: npm, pasang dari portal, dan mode pembaca layar |
+
+Belum ada dari peta fitur: `/btw`, `/image`, hook, worktree `-w`, PR dan issue (semuanya P3), dan pasang dari portal.
 
 ---
 
@@ -804,6 +828,8 @@ flowchart TB
 ---
 
 ## 9. Mode skrip dan CI
+
+> Yang berlaku sekarang ada di [docs/skrip.md](docs/skrip.md).
 
 `griphub -p "pesan"` tidak pernah bertanya dan tidak pernah menggantung.
 

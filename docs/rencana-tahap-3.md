@@ -2,6 +2,8 @@
 
 Dibuat 23 Desember 2026. Sumber: [projectghc.md](../projectghc.md) bagian 11 dan 13, rancangan sinkron (`sinkron-lengkap.md`, dikirim pengguna 22 Desember), [rencana Tahap 2](rencana-tahap-2.md), dan [temuan](temuan.md). Diperbarui setiap kali satu bagian selesai.
 
+> **Keadaan 26 Desember 2026:** S1 sampai S8 selesai dan ada di `main`. Setelah itu GripHub Code mendapat [layanan server dan app Android sendiri](#s11-layanan-dan-app-griphub-code), jadi memakai chat dari HP tidak lagi bergantung pada perubahan app GripHub di S9.
+
 ## Ringkasan satu layar
 
 **Tujuan:** chat berpindah HP → laptop → HP tanpa pesan hilang atau ganda, juga saat koneksi putus di tengah jalan.
@@ -16,13 +18,14 @@ Dibuat 23 Desember 2026. Sumber: [projectghc.md](../projectghc.md) bagian 11 dan
 | **S6** Lewat GitHub | `griphub send hp` dan `griphub pull --hp` dari HP tanpa server | selesai, tanpa uji balapan push |
 | **S7** Uji pindah chat | Bukti HP → laptop → HP, juga saat koneksi diputus | selesai dengan host tiruan |
 | **S8** Versi uji | `0.3.0-uji.1` dipasang dari cabang ini | selesai |
-| **S9** Perubahan app | Pesan membawa id chat, HP dan laptop bersamaan, kartu izin hilang di perangkat lain | belum; sumber ditemukan, lihat di bawah |
-| **S10** Gabung dan rilis | Menunggu persetujuanmu | menunggu |
+| **S9** Perubahan app GripHub | Pesan membawa id chat, HP dan laptop bersamaan, kartu izin hilang di perangkat lain | belum; dikerjakan di repo griphub |
+| **S10** Gabung dan rilis | ghc di `main` | selesai; npm belum |
+| **S11** Layanan dan app GripHub Code | Chat tetap jalan di server dan dibuka dari HP tanpa app GripHub | selesai: `griphub` 0.4.1 dan app 0.2.1 |
 
 - **Cakupan:** fase 0 rancangan sinkron (ghc saja, app versi sekarang) secara penuh, lalu fase 1 di app bila sumbernya tersedia.
 - **Sumber app:** `seseegy/griphub` berisi app lama (v1.0.11, 26 Oktober). Sumber yang dipakai rancangan ada di `Rosyidputrar/griphub`: `main` di v1.0.167 (23 Desember), dengan 9aeaa61 (v1.0.165) sebagai leluhurnya. Itu yang menjadi acuan perilaku host.
 - **Seberapa dekat dengan host asli:** klien ghc lulus uji melawan `Hub` asli dari `agent/src/transport.ts` (resume, tendang, gap, ping; `packages/link/test/hub-asli.test.ts`, jalan bila `GRIPHUB_APP_DIR` diisi). Perintah agent (`prompt`, `messages`, persetujuan) diuji dengan host tiruan yang ditulis dari `host.ts`. Agent asli lengkap di VPS dan app di HP belum pernah dicoba.
-- **Yang butuh kamu:** sumber app terbaru, mencoba versi uji di VPS dan HP, dan persetujuan untuk merge atau rilis.
+- **Yang butuh kamu:** mencobanya di VPS dan HP dengan agent dan app GripHub sungguhan, dan persetujuan untuk rilis.
 
 ---
 
@@ -125,7 +128,7 @@ Varian: prompt terkirim tepat saat putus (ditandai, tidak diulang), host restart
 
 ## S9. Perubahan app (bagian 11.6)
 
-Belum dikerjakan. Sumbernya sudah ditemukan, tetapi sesi kerja ini tidak bisa menyimpan ke repo itu (namanya bentrok dengan `seseegy/griphub` di sesi yang sama), jadi dikerjakan di sesi terpisah. PR #44 (`claude/fix-approval-gaps`, celah persetujuan) sudah digabung ke `main` dan mengubah `guard.ts`, yang juga disentuh nomor 4; cabang baru dibuat di atasnya. Urutan yang direncanakan, sesuai rancangan (nomor 1 dan 6 dulu karena berguna tanpa ghc):
+Belum dikerjakan, dan diperiksa lagi 26 Desember di `main` griphub (v1.0.167): nomor 1 sampai 3 dan 5 belum ada; untuk nomor 4, `approval_dismiss` sudah ada tetapi belum dengan banyak klien. Sumbernya sudah ditemukan, tetapi sesi kerja ini tidak bisa menyimpan ke repo itu (namanya bentrok dengan `seseegy/griphub` di sesi yang sama), jadi dikerjakan di sesi terpisah. PR #44 (`claude/fix-approval-gaps`, celah persetujuan) sudah digabung ke `main` dan mengubah `guard.ts`, yang juga disentuh nomor 4; cabang baru dibuat di atasnya. Urutan yang direncanakan, sesuai rancangan (nomor 1 dan 6 dulu karena berguna tanpa ghc):
 
 | # | Perubahan | Di mana |
 |---|---|---|
@@ -140,7 +143,24 @@ Setiap perubahan diuji dengan tes host yang ada (T1 sampai T17) dan app versi se
 
 ## S10. Gabung dan rilis
 
-ghc sudah digabung ke `main` atas persetujuanmu, mulai `0.3.0-uji.6`. npm, perubahan app, rilis app, dan Tahap 4 tetap menunggu persetujuanmu.
+ghc sudah digabung ke `main` atas persetujuanmu, mulai `0.3.0-uji.6`. npm, perubahan app GripHub, dan Tahap 4 tetap menunggu persetujuanmu.
+
+## S11. Layanan dan app GripHub Code
+
+Tidak ada di rancangan awal. `attach` hanya melayani satu perangkat pada satu saat dan butuh agent GripHub di server, sehingga GripHub Code dibuatkan jalurnya sendiri.
+
+| Bagian | Isi | Versi |
+|---|---|---|
+| Layanan | `griphub server`, `griphub hp`, dan `griphub perangkat`: chat tetap jalan, pairing dengan kode QR dan empat kata, pencabutan | `0.4.0-uji.1` |
+| App Android pertama | Chat, izin, tinjau, model, dan kotak keluar saat sinyal putus | app 0.1.0 |
+| App lengkap | Notifikasi, gambar dan berkas, undo, git, perintah `/`, beberapa server, urus chat | app 0.2.0 dengan `griphub` 0.4.0 |
+| Bypass per chat | Mati sampai diizinkan di server | app 0.2.1 dengan `griphub` 0.4.1 |
+
+Pemakaiannya di [panduan app](app.md), susunannya di [packages/server](../packages/server/README.md) dan [app](../app/README.md), dan batasnya di [batas keamanan](keamanan.md#layanan-dan-hp).
+
+**Bukti:** tes layanan dengan `sshd` asli dan router tiruan, tes app dengan layanan sungguhan, dan emulator Android di CI (pairing, izin, 50 kali mode pesawat, dan versi baru di atas yang lama). **Belum ada catatan** uji di berbagai HP.
+
+**Masih terbuka:** di tes "1.000 kali putus acak" (`test/putus.test.ts`), pesan yang sudah diterima layanan pernah tidak muncul di layar HP tiruan. Itu terjadi beberapa kali di `0.4.0-uji.8` dan `uji.9` saat mesin uji terbebani, dan sebabnya belum diketahui.
 
 ---
 
@@ -179,7 +199,8 @@ Keadaan: `[ ]` belum, `[x]` selesai dan terbukti di tes, `[~]` ada tetapi belum 
 | [~] | 15 T22 | `sync.ts` app memproses repo isian ghc | S6 | Dibandingkan dengan kode `sync.ts` v1.0.167 (nama folder, `projects.json`, chat baru), belum dijalankan |
 | [x] | 13 | HP → laptop → HP tanpa hilang atau ganda, dengan putus | S7 | `test/sambung`, dengan host tiruan; belum dengan agent dan app asli |
 | [x] | | Versi `0.3.0-uji.6` dan pasang dari `main` | S8 | `pasang.sh` dari `main` |
-| [ ] | 11.6 #1-7 | Perubahan app dan host | S9 | Sumber ditemukan; dikerjakan di sesi terpisah |
+| [ ] | 11.6 #1-7 | Perubahan app GripHub dan host-nya | S9 | Dikerjakan di repo griphub |
+| [x] | | Layanan dan app GripHub Code | S11 | `test/layanan`, `test/pairing`, `test/putus`, `test/restart`, `app/test`, dan emulator di `app.yml` |
 
 ---
 

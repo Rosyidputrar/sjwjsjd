@@ -2,6 +2,8 @@
 
 Dibuat 23 Desember 2026. Sumber: [projectghc.md](../projectghc.md) (rancangan), [rencana Tahap 1](rencana-tahap-1.md), dan [temuan](temuan.md). Diperbarui setiap kali satu bagian selesai.
 
+> **Keadaan 26 Desember 2026:** Tahap 2 selesai dan ada di `main` sejak `0.3.0-uji.6`. Halaman ini catatan pengerjaannya; cara memakai versi sekarang ada di [panduan](panduan.md).
+
 ## Ringkasan satu layar
 
 **Tujuan:** `griphub` memeriksa hasil kerjanya sendiri, membagi tugas, dan menjangkau web, dengan biaya yang tetap terlihat.
@@ -20,7 +22,7 @@ Dibuat 23 Desember 2026. Sumber: [projectghc.md](../projectghc.md) (rancangan), 
 - **Cakupan:** 37 fitur P2 dari rancangan bagian 4, masing-masing tepat sekali di [daftar periksa](#daftar-periksa-p2), ditambah 6 hal P2 di bagian lain.
 - **Tidak masuk:** pasang dari portal (butuh perubahan portal) dan mode pembaca layar (rancangan menaruhnya di Tahap 4).
 - **Risiko terbesar:** model asli baru diuji dengan enam tugas kecil. Pencarian web di router asli dan pekerjaan panjang belum pernah dicoba.
-- **Yang butuh kamu:** merge ke `main` dan npm tetap menunggu persetujuanmu.
+- **Yang butuh kamu:** paket npm tetap menunggu persetujuanmu.
 
 ---
 

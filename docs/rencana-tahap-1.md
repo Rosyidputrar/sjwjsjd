@@ -2,6 +2,8 @@
 
 Dibuat 22 Desember 2026. Sumber: [projectghc.md](../projectghc.md) (rancangan) dan [temuan.md](temuan.md) (hasil Tahap 0). Rencana ini diperbarui setiap kali satu bagian selesai.
 
+> **Keadaan 26 Desember 2026:** Tahap 1 selesai dan ada di `main` sejak `0.3.0-uji.6`. Halaman ini catatan pengerjaannya; cara memakai versi sekarang ada di [panduan](panduan.md).
+
 ## Ringkasan satu layar
 
 **Tujuan Tahap 1:** `griphub` bisa dipasang di VPS dan dipakai kerja dari masuk sampai commit, dengan izin, undo, dan batas kredit.
@@ -14,11 +16,11 @@ Dibuat 22 Desember 2026. Sumber: [projectghc.md](../projectghc.md) (rancangan) d
 | **M4** Rencana, skrip, dua bahasa | Mode rencana, `-p` untuk CI, bahasa Inggris | selesai |
 | **M5** Uji syarat selesai | Empat syarat Tahap 1 terbukti, tampilan diperiksa di semua lebar | selesai |
 | **M6** Pasang di VPS | Satu perintah pasang, satu perintah hapus | selesai |
-| **M7** Pekerjaan nyata | Kamu mencoba satu tugas kecil dengan batas kredit | menunggu kamu |
+| **M7** Pekerjaan nyata | Kamu mencoba satu tugas kecil dengan batas kredit | sebagian: [enam tugas kecil](temuan.md#uji-pembanding-nyata) lulus di Tahap 2, sampai commit belum tercatat |
 
 - **Cakupan:** 51 fitur P1 dari rancangan bagian 4, masing-masing ada tepat sekali di [daftar periksa](#daftar-periksa-p1).
 - **Risiko terbesar:** biaya model Claude bisa jauh di atas yang dikirim, dan tampilan di aplikasi SSH HP belum pernah dilihat. Penanganannya ada di [Risiko](#risiko).
-- **Yang butuh kamu:** hanya M7, memakai key dan saldomu sendiri di VPS. Merge ke `main`, rilis, dan npm menunggu persetujuanmu.
+- **Yang butuh kamu:** hanya M7, memakai key dan saldomu sendiri di VPS. Paket npm menunggu persetujuanmu.
 
 ---
 
@@ -222,7 +224,7 @@ Keadaan: `[ ]` belum, `[x]` selesai dan terbukti. Kolom bukti menunjuk tes atau 
 | Huruf miring | Tidak dipakai di isi pikiran, dan jawaban menyisakan satu kolom di kanan. Di HP pengguna, huruf miring di kolom terakhir tidak tergambar; keluaran griphub dan tmux sendiri utuh |
 | Usapan di Termux | Perilakunya dibaca dari kode sumber Termux dan ditiru di tes dan tmux; belum dicoba di HP sungguhan |
 | macOS | Tes otomatis berjalan di GitHub Actions; belum pernah dipakai orang di Mac sungguhan |
-| Model nyata | Bukti di atas memakai router tiruan. Dari pemakaian pertama di VPS: masuk, saldo, pemilihan model otomatis, dan jawaban biasa jalan di router asli. Ubah berkas, kartu izin, undo, dan batas kredit belum |
+| Model nyata | Bukti di atas memakai router tiruan. Dari pemakaian pertama di VPS: masuk, saldo, pemilihan model otomatis, dan jawaban biasa jalan di router asli. Mengubah berkas terbukti di enam tugas pembanding Tahap 2; kartu izin, undo, dan batas kredit dengan model nyata belum tercatat |
 
 ---
 
@@ -233,7 +235,7 @@ Keadaan: `[ ]` belum, `[x]` selesai dan terbukti. Kolom bukti menunjuk tes atau 
 | 1 | Rancangan 7.6 minta pindah model saat kapasitas habis; pi mengulang model yang sama empat kali | Coba ulang pi dimatikan. Gerbang ghc yang menunggu, mengulang, atau pindah |
 | 2 | Tarif Haiku 4.5 tampak murah, tetapi tagihannya sekitar tiga kali perkiraan | Router Pintar menilai dari token yang benar-benar dihitung. Model Claude tidak dipilih otomatis sampai ada pemakaian nyata darinya |
 | 3 | "Berhenti di 100%" padahal biaya baru diketahui setelah jawaban datang | Berhenti sebelum permintaan berikutnya, dan teksnya menyebut kelebihan paling banyak satu permintaan |
-| 4 | `/redo`, `/diff`, `/commit`, `/test`, `/context`, `/memory`, `/agents` ada di 6.2 tetapi P2 di bagian 4 | Mengikuti bagian 4. Bila diketik, ghc menjawab fiturnya belum ada. Keadaan sebelum undo sudah disimpan untuk `/redo` nanti |
+| 4 | `/redo`, `/diff`, `/commit`, `/test`, `/context`, `/memory`, `/agents` ada di 6.2 tetapi P2 di bagian 4 | Mengikuti bagian 4. Semuanya ada sejak Tahap 2 |
 | 5 | Syarat selesai minta "sampai commit", sedangkan `/commit` P2 | Commit dilakukan agent dengan `git commit`, atau oleh kamu dengan `!git commit` |
 | 6 | Rancangan 10.1 memakai `<proyek>/.griphub-code/settings.json`, yang juga dibaca pi sebagai setelannya sendiri, termasuk program shell | pi selalu dijalankan tanpa kepercayaan proyek. ghc membaca berkas itu sendiri dan hanya mengambil setelan yang diizinkan |
 | 7 | Batas harian "ditawarkan setelah masuk", sedangkan masuk paling banyak empat layar | Ditawarkan sebagai satu baris di layar awal, bukan layar kelima |
@@ -260,6 +262,8 @@ Keadaan: `[ ]` belum, `[x]` selesai dan terbukti. Kolom bukti menunjuk tes atau 
 ---
 
 ## Garis besar Tahap 2 sampai 4
+
+Tahap 2 dan 3 sudah dikerjakan; lihat [rencana Tahap 2](rencana-tahap-2.md) dan [rencana Tahap 3](rencana-tahap-3.md). Tahap 4 belum dimulai.
 
 ### Tahap 2: Pembeda
 

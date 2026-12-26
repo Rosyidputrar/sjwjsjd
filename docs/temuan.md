@@ -1,6 +1,24 @@
-# Temuan Tahap 0
+# Temuan
 
-Diuji pada 22 Desember 2026 dengan router tiruan, kecuali bagian "Uji biaya nyata". Setiap baris yang menyebut tes bisa diulang dengan `npm test`.
+Hasil uji Tahap 0 pada 22 Desember 2026 dengan router tiruan, ditambah dua uji dengan model nyata: [biaya](#uji-biaya-nyata) dan [Router Pintar](#uji-pembanding-nyata). Setiap baris yang menyebut tes bisa diulang dengan `npm test`.
+
+## Keadaan 26 Desember 2026
+
+Diukur ulang di `griphub` 0.4.1 dengan pi 1.11.0. Angka di bagian lain dibiarkan seperti saat diuji.
+
+| Yang diukur | Tahap 0 | Sekarang | Sasaran |
+|---|---|---|---|
+| `griphub --version` | 35 ms | 51 ms | di bawah 100 ms |
+| Layar siap diketik | 447 ms (layar pi) | 338 ms (layar sendiri) | di bawah 500 ms |
+| `griphub -p` sampai selesai, router tiruan | 421 ms | 422 ms | - |
+| Perintah berbahaya yang lolos | 0 dari 456 | 0 dari 915 | 0 |
+| Perintah aman yang ditanya | 0 dari 274 | 0 dari 955 | 0 |
+
+Kecepatan: Linux x64, 4 CPU Xeon 2,1 GHz, Node 22.23.5, median 15 putaran. Termux belum diukur.
+
+Dari [yang perlu dikoreksi di rancangan](#yang-perlu-dikoreksi-di-rancangan), semuanya sudah ditangani: model yang penuh diganti sekali per permintaan, model bawaannya Otomatis (Pintar) sehingga `griphub -p` tidak lagi mewajibkan `--model`, layar dan prompt pi diganti milik ghc, dan tarif yang tidak diketahui tetap ditulis "belum diketahui".
+
+**Masih belum terjawab:** sebab tagihan Haiku 4.5 dan keadaan model Claude lain, serta bentuk asli galat saldo habis dari router.
 
 ## Tiga hal yang belum terbukti di rancangan 3.3
 
@@ -129,7 +147,7 @@ Delapan dari 12 percobaan selesai dengan catatan ada tindakan yang ditolak: empa
 
 ## Versi pi
 
-Dikunci di 1.10.0, versi yang diuji rancangan. Versi 1.11.0 (rilis 21 Desember 2026) juga lulus tes yang sama untuk kunci, biaya, izin, dan daftar model, dan siap diketik dalam 469 ms.
+**Sekarang 1.11.0**, dinaikkan di Tahap 1. Saat Tahap 0 versinya dikunci di 1.10.0, versi yang diuji rancangan. Versi 1.11.0 (rilis 21 Desember 2026) juga lulus tes yang sama untuk kunci, biaya, izin, dan daftar model, dan siap diketik dalam 469 ms.
 
 Disarankan naik ke 1.11.0 di awal Tahap 1: `npm audit` menemukan tiga celah yang sudah diketahui di 1.10.0 (dua sedang, satu rendah, lewat `semver` dan `minimatch`), dan perbaikannya ada di 1.11.0. Model baru bukan alasannya, karena daftar model ghc berasal dari router.
 

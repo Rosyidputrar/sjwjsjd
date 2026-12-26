@@ -1,5 +1,7 @@
 # Rencana: Nempel berubah bentuk
 
+> **Keadaan 26 Desember 2026:** kelima tahap selesai dan ada di `main` sejak `0.4.0-uji.9`. Hasil ukurnya ada di [Hasil](#hasil). Bentuk baru cukup digambar di [`nempel/bentuk.json`](../nempel/bentuk.json), lalu `npm run nempel`.
+
 Papan ide: https://www.figma.com/design/HBAW5nmfbco1zsTREBqCeO
 
 Tujuannya tiga: Nempel menunjukkan apa yang sedang dikerjakan, bisa dimainkan saat diketuk, dan tidak pernah membuat app atau terminal terasa berat.
@@ -53,7 +55,7 @@ Daftar model, pengaturan, isi langkah, tinjau perubahan, dan pilih folder sekara
 - Bertahan 1,6 dtk, lalu kembali ke bentuk keadaannya.
 - Getar ringan satu kali.
 - Saat menunggu izin atau sambungan putus, ia hanya melompat.
-- Sekarang Nempel tidak menerima sentuhan (`IgnorePointer` di `kerangka.dart`). Yang dibuka hanya ketukan; usapan tetap menggulir chat di belakangnya.
+- Yang diterima hanya ketukan; usapan tetap menggulir chat di belakangnya.
 
 ## Penempatan di CLI
 
@@ -102,8 +104,6 @@ Cara mencapainya:
 
 ## Tahap pengerjaan
 
-Setiap tahap di branch `nempel-berubah`, dan `main` baru disentuh setelah semuanya selesai dan kamu setuju.
-
 **1. Bentuk dan mesin gerak**
 Satu berkas bentuk (`nempel/bentuk.json`) untuk app dan CLI, dengan skrip yang membuat data Dart dan TypeScript darinya.
 *Selesai bila:* tes memastikan setiap bentuk muat di 14 × 12, paling banyak 124 piksel, punya dua mata, dan data buatannya sama dengan sumbernya.
@@ -131,7 +131,22 @@ Uji emulator mode profil yang sudah ada di CI ditambah skenario Nempel berganti 
 | Warna terminal 16 warna terlalu sedikit untuk gerak | Di sana bentuknya langsung berganti tanpa meleleh |
 | Terasa mengganggu bagi sebagian orang | Setelan "Animasi" yang sudah ada mematikan semuanya |
 
-## Yang perlu kamu putuskan
+## Yang diputuskan
 
-1. **Urutan:** app dulu (tahap 1, 2, 3), lalu CLI. Saran saya begitu, karena di app efeknya paling terasa.
-2. **Ketukan saat agent bekerja:** saran saya boleh, lalu kembali ke bentuk kerjanya setelah 1,6 dtk.
+1. **Urutan:** app dulu, lalu CLI.
+2. **Ketukan saat agent bekerja:** boleh, lalu kembali ke bentuk kerjanya setelah 1,6 dtk.
+
+## Hasil
+
+Kerja app per gambar di emulator CI, 25 Desember 2026. Kerja GPU tidak terukur, karena emulatornya menggambar tanpa GPU:
+
+| | Nilai tengah | 99% gambar di bawah |
+|---|---|---|
+| Selagi Nempel berubah bentuk, 331 gambar | 0,26 ms | 6,5 ms |
+| Seluruh pemakaian | 0,18 ms | 9,3 ms |
+| Seluruh pemakaian sebelum perubahan ini, 3 kali jalan | 0,10 sampai 0,34 ms | 5,6 sampai 28,9 ms |
+
+- 20 langkah dalam 5 detik mengganti bentuknya paling banyak 3 kali, dan saat diam tidak ada gambar yang diminta (`app/test/nempel_test.dart`).
+- Kiriman CLI per gambar rata-rata tidak lebih besar dari Nempel sebelumnya, di 24 bit dan 256 warna (`test/nempel.test.ts`).
+- Skenario "berganti bentuk selagi jawaban mengalir" diganti enam ketukan berturut-turut, yang memicu gerak yang sama.
+- Kelancaran di HP sungguhan belum diukur.
