@@ -3,6 +3,7 @@
  * objek JSON per baris di masukan, jawabannya di keluaran. Dipakai `app/test/alat/panggung.dart`.
  */
 
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { connect, type Socket } from "node:net";
@@ -10,9 +11,11 @@ import { userInfo } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { makeLink } from "@griphub-code/link/hp";
+import { BIN } from "./griphub.ts";
 import { Rumah } from "./layanan.ts";
 import type { MockReply } from "./mock-router.ts";
 import { png } from "./png.ts";
+import { env, PRELOAD } from "./proses-chat.ts";
 import { conversation } from "./scenario.ts";
 import { SshdHp } from "./sshd-hp.ts";
 
@@ -65,6 +68,17 @@ const tasks: Record<string, (m: any) => unknown> = {
 	setting: (m) => void r.b.setting({ model: "gpt-5.6-luna", verify: false, sandbox: false, ...m.set }),
 	mcp: (m) => void r.b.put(".mcp.json", JSON.stringify({ mcpServers: { uji: { command: process.execPath, args: [join(import.meta.dirname, "mcp-server.mjs")], env: { MCP_LOG: join(r.b.root, "mcp.log"), LAIN: m.env } } } })),
 	png: (m) => void writeFileSync(join(r.b.project, m.path), png()),
+	/** Seperti `griphub server atur perintah nyala|mati`. */
+	shell: (m) => {
+		const file = join(r.b.data, "server", "atur.json");
+		const now = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+		writeFileSync(file, JSON.stringify({ ...now, shell: m.on === true }), { mode: 0o600 });
+	},
+	/** `griphub server atur bypass nyala|mati`, dengan perintah aslinya. */
+	bypass: (m) => {
+		const x = spawnSync(process.execPath, [...PRELOAD, BIN, "server", "atur", "bypass", m.on === true ? "nyala" : "mati"], { cwd: r.b.root, env: env(r.b), encoding: "utf8" });
+		if (x.status !== 0) throw new Error(x.stderr);
+	},
 	exists: (m) => ({ ok: existsSync(join(r.b.project, m.path)) }),
 	put: (m) => void r.b.put(m.path, m.text),
 	read: (m) => ({ text: readFileSync(join(r.b.project, m.path), "utf8") }),
@@ -78,7 +92,7 @@ const tasks: Record<string, (m: any) => unknown> = {
 		}),
 	down: async (m) => void (await r.down(m.signal)),
 	up: async () => void (await r.up()),
-	calls: () => ({ n: r.b.mock.calls.length, users: r.b.mock.calls.map((c) => conversation(c.body).user) }),
+	calls: () => ({ n: r.b.mock.calls.length, users: r.b.mock.calls.map((c) => conversation(c.body).user), images: r.b.mock.calls.map((c) => JSON.stringify(c.body ?? null).split("data:image/").length - 1) }),
 	log: () => ({ text: r.log() }),
 };
 
