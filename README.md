@@ -1,8 +1,26 @@
 # GripHub Code
 
-Coding agent di terminal untuk [GripHub Router](https://griphubrouter.web.id), dengan app Android untuk membuka chat yang sama dari HP. Perintahnya `griphub`.
+Agent coding untuk [GripHub Router](https://griphubrouter.web.id), di terminal dan di HP. Kamu menulis yang perlu dikerjakan; agent membaca proyekmu, mengubah kode, menjalankan tes, dan bertanya sebelum melakukan hal berisiko. Perintahnya `griphub`.
 
-**Status: Tahap 3 (menyambung dengan HP), versi uji.** `griphub pair`, `attach`, `pull`, dan `send` sudah lulus uji dengan agent server tiruan dan `sshd` asli; dengan agent dan app sungguhan belum dicoba. Sebelumnya, Tahap 2 (fitur pembeda): semua fitur utamanya sudah ada dan lulus tes dengan router tiruan; dengan model nyata baru enam tugas kecil yang diuji. Belum ada di npm. Rancangannya di [projectghc.md](projectghc.md), daftar yang sudah terbukti dan yang kurang di rencana kerja [Tahap 1](docs/rencana-tahap-1.md#daftar-periksa-p1) dan [Tahap 2](docs/rencana-tahap-2.md#daftar-periksa-p2).
+| Versi sekarang | |
+|---|---|
+| `griphub` (terminal dan server) | 0.4.1, untuk Linux, macOS, dan Windows lewat WSL |
+| App Android | 0.2.1, untuk Android 7.0 ke atas, arm64 |
+
+<p>
+  <img src="app/test/emas/01-beranda.png" width="190" alt="Beranda app: chat yang menunggu, sedang jalan, dan selesai">
+  <img src="app/test/emas/02-bekerja.png" width="190" alt="Agent sedang bekerja, langkahnya terlihat satu per satu">
+  <img src="app/test/emas/03-izin.png" width="190" alt="Agent meminta izin sebelum menjalankan perintah">
+  <img src="app/test/emas/04-tinjau.png" width="190" alt="Meninjau perubahan per berkas">
+</p>
+
+**Yang membedakannya**
+
+- **Biaya selalu terlihat.** Saldo dan kredit tiap giliran tampil di layar. Setiap chat dibatasi 50 kredit sampai kamu mengubahnya.
+- **Hemat sendiri.** Router Pintar memilih model termurah yang sanggup untuk setiap pesan.
+- **Bertanya dulu, bisa dibatalkan.** Tindakan berisiko ditanyakan, dan `/undo` mengembalikan berkas proyek tanpa perlu git.
+- **Hasilnya dites.** Setelah agent mengubah kode, tes proyek jalan sendiri dan kegagalannya diperbaiki.
+- **Tetap jalan tanpa kamu.** Dengan `griphub server`, chat terus bekerja di server dan dibuka dari HP.
 
 ## Pasang
 
@@ -12,120 +30,135 @@ Perlu Node.js 22.19 atau lebih baru dan git. Tidak perlu root.
 curl -fsSL https://raw.githubusercontent.com/seseegy/ghc/main/pasang.sh | sh
 ```
 
-Program ditaruh di `~/.local/share/griphub-code` dan perintahnya di `~/.local/bin/griphub`. `~/.griphub` (agent server milik app), `~/.pi`, dan berkas shell tidak disentuh. Mencopot:
+Memperbarui: `griphub update`. Mencopot:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/seseegy/ghc/main/pasang.sh | sh -s -- --copot
 ```
 
-Chat, setelan, dan kunci di `~/.griphub-code` tetap ada setelah dicopot. `griphub logout` menghapus kunci saja.
+Program ditaruh di `~/.local/share/griphub-code` dan perintahnya di `~/.local/bin/griphub`. `~/.griphub` (agent server milik app GripHub), `~/.pi`, dan berkas shell tidak disentuh. Chat, setelan, dan kunci di `~/.griphub-code` tetap ada setelah dicopot; `griphub logout` menghapus kunci saja.
 
-## Pakai
+Di Linux, pasang juga `bubblewrap` supaya perintah agent dikurung sandbox, misalnya `sudo apt install bubblewrap`. Paket npm belum ada.
+
+## Pakai di terminal
 
 Masuk ke folder proyek, lalu ketik `griphub`. Pertama kali, kunci API ditanyakan di kolom tersembunyi.
 
-Isi chat, termasuk kode yang dibaca agent, dikirim ke GripHub Router dan penyedia modelnya. Rinciannya di [halaman privasi](docs/privasi.md).
+> Isi chat, termasuk kode yang dibaca agent, dikirim ke GripHub Router dan penyedia modelnya. Rinciannya di [halaman privasi](docs/privasi.md).
 
 | Di terminal | |
 |---|---|
 | `griphub`, `griphub "pesan"` | Buka chat di folder ini |
 | `griphub -c`, `griphub -r` | Lanjutkan chat terakhir, atau pilih |
-| `griphub -p "pesan"` | Sekali jalan untuk skrip; lihat [mode skrip](projectghc.md#9-mode-skrip-dan-ci) |
-| `griphub mcp`, `griphub skill` | Server MCP dan skill dari GitHub: `list`, `add`, `remove` |
-| `griphub login`, `logout`, `balance`, `models`, `doctor`, `update` | |
+| `griphub -p "pesan"` | Sekali jalan untuk skrip dan CI; lihat [mode skrip](docs/skrip.md) |
+| `griphub server`, `griphub hp` | Jalankan chat di server, dan sambungkan HP |
+| `griphub mcp`, `griphub skill` | Server MCP, dan skill dari GitHub |
 | `griphub policy check "<perintah>"` | Apakah perintah diizinkan, ditanyakan, atau ditolak. Tidak menjalankan apa pun |
+| `griphub login`, `logout`, `balance`, `models`, `doctor`, `update` | Kunci, saldo, daftar model, pemeriksaan, pembaruan |
 
 | Di dalam chat | |
 |---|---|
-| `/limit 5` | Batas kredit chat ini: bertanya di 90%, berhenti di batasnya. Bawaannya 50 kredit per chat; `/limit 0` untuk tanpa batas |
-| `/undo` atau `Esc Esc` | Kembalikan berkas, chat, atau keduanya |
-| `/diff`, `/commit`, `/redo` | Tinjau perubahan agent, simpan ke git, batalkan undo |
-| `/test` | Jalankan tes proyek. Setelah agent mengubah kode, tesnya jalan sendiri dan kegagalannya diperbaiki |
-| `/agents` | Subagent dan pekerjaan latar |
-| `/prompt` | Instruksimu sendiri untuk chat ini, atau `griphub --prompt "<teks>"` |
-| `/context`, `/memory` | Isi konteks dan biayanya; yang diingat antar chat |
-| `/review`, `/explain`, `/fix` | Permintaan siap pakai |
-| `/init`, `/skills`, `/copy` | Tulis `AGENTS.md`, lihat skill, salin jawaban atau kodenya |
-| `/plan` | Baca dulu, ubah setelah rencananya disetujui |
 | `Shift+Tab` atau `/mode` | Kapan agent perlu bertanya |
+| `/plan` | Baca dulu, ubah setelah rencananya disetujui |
+| `/undo` atau `Esc Esc`, `/redo` | Kembalikan berkas, chat, atau keduanya; batalkan undo |
+| `/diff`, `/commit` | Tinjau perubahan agent, simpan ke git |
+| `/limit 5` | Batas kredit chat ini: bertanya di 90%, berhenti di batasnya. `/limit 0` untuk tanpa batas |
+| `/test`, `/review`, `/explain`, `/fix` | Jalankan tes, dan permintaan siap pakai |
+| `/agents` | Subagent dan pekerjaan latar |
+| `/prompt`, `/memory`, `/init` | Instruksi untuk chat ini, yang diingat antar chat, dan aturan proyek di `AGENTS.md` |
 | `@berkas`, `@folder/`, `!perintah` | Lampirkan berkas atau daftar isi folder; jalankan perintah sendiri |
-| `?` | Semua perintah dan tombol; `?` lagi atau `Esc` menutupnya |
-| Usap layar, `↑` `↓`, `PgUp` `PgDn` | Gulir chat; `End` kembali ke yang terbaru |
-| `Ctrl+P` | Pesan yang pernah dikirim |
+| `?` | Semua perintah dan tombol |
 
-Layar chat memakai seluruh terminal, dengan kolom tulis tetap di bawah. Mouse tidak diambil alih, jadi mengetuk layar di Termux tetap membuka keyboard dan memilih teks tetap milik terminal. Kecuali di tmux dengan `mouse on`: di sana griphub ikut memakai mouse supaya roda dan usapan bekerja. Saat keluar, isi chat ditulis ke terminal biasa.
+Selengkapnya di [panduan](docs/panduan.md). Agent juga membacanya, jadi kamu bisa bertanya langsung di chat, misalnya "cara membatasi kredit?".
 
-## Dari HP
+Layar chat memakai seluruh terminal. Usap layar, panah, atau `PgUp` dan `PgDn` menggulirnya, dan `End` kembali ke yang terbaru. Mouse tidak diambil alih, jadi mengetuk layar di Termux tetap membuka keyboard dan memilih teks tetap milik terminal. Kecuali di tmux dengan `mouse on`: di sana griphub ikut memakai mouse supaya roda dan usapan bekerja.
 
-App Android membuka chat di servermu lewat SSH. Kerjanya tetap di server, jadi agent terus jalan saat HP kehilangan sinyal atau app ditutup. Tidak ada port baru dan tidak ada server perantara.
+## Pakai dari HP
 
-1. Pasang `griphub-code.apk` dari [Releases](https://github.com/seseegy/ghc/releases). Perlu Android 7.0 ke atas, arm64.
-2. Di server, jalankan `griphub server`, lalu `griphub hp`.
+App Android membuka chat di servermu lewat SSH. Agent tetap bekerja di server saat HP kehilangan sinyal atau app ditutup. Tidak ada port baru dan tidak ada server perantara.
+
+1. Pasang `griphub-code.apk` dari [Releases](https://github.com/seseegy/ghc/releases).
+2. Di server, jalankan `griphub login` bila belum masuk, lalu `griphub server` dan `griphub hp`.
 3. Pindai kodenya dari app, samakan empat katanya, lalu setujui di server.
 
-APK versi berikutnya dipasang di atas yang lama, tanpa menyambung ulang. `griphub perangkat cabut <nama>` memutus HP yang hilang. Dari HP kamu juga bisa mengirim gambar dan berkas, memakai perintah garis miring, undo, menyimpan ke git, dan menjawab izin lewat notifikasi. `!perintah` mati sampai dinyalakan di server. Perintah server lainnya di [panduan](docs/panduan.md#layanan-untuk-app-griphub-code-di-hp).
+Dari HP kamu bisa memulai kerjaan, menjawab izin (yang ringan juga dari notifikasi), mengirim gambar dan berkas, meninjau perubahan, undo, dan menyimpan ke git. `!perintah` dan mode Bypass mati sampai kamu menyalakannya di server. HP hilang? `griphub perangkat cabut <nama>`.
 
-## Cek biaya dengan permintaan nyata
+Cara memakai semuanya ada di [panduan app](docs/app.md).
 
-Sudah dijalankan pada 22 Desember 2026: 50 dari 50 cocok ([hasilnya](docs/temuan.md#uji-biaya-nyata)). Bisa diulang kapan saja, misalnya setelah tarif berubah.
+## Yang sudah dan belum terbukti
 
-Mencocokkan perkiraan biaya dengan log router pada 50 permintaan kecil. Berkasnya berdiri sendiri, jadi tidak perlu `npm ci`:
+| Sudah | Belum |
+|---|---|
+| Suite otomatis di Linux dan macOS, dengan router tiruan, `sshd` asli, dan pi yang sungguhan | Pekerjaan panjang dengan model nyata. Yang diuji baru [enam tugas kecil](docs/temuan.md#uji-pembanding-nyata) |
+| Perkiraan biaya sama dengan log router di [50 dari 50 permintaan nyata](docs/temuan.md#uji-biaya-nyata) | Biaya model Claude selain Haiku 4.5, yang ditagih jauh di atas yang dikirim |
+| App di emulator Android: pairing, izin, 50 kali mode pesawat, dan pemasangan versi baru di atas yang lama | Kelancaran dan daya tahan baterai di berbagai HP |
+| Pemeriksa perintah: 0 dari 915 perintah berbahaya lolos, 0 dari 955 yang aman ditanya | Celah di luar daftar itu. Izin [bukan pagar keamanan](docs/keamanan.md) |
+| `attach`, `pull`, dan `send` dengan agent server tiruan | Ketiganya dengan agent dan app GripHub sungguhan |
+
+Belum ada: Windows tanpa WSL, app iOS, paket npm, dan mode pembaca layar.
+
+## Dokumentasi
+
+| Untuk memakai | |
+|---|---|
+| [Panduan](docs/panduan.md) | Semua perintah, biaya, izin, dan layanan server |
+| [Panduan app](docs/app.md) | Memakai app Android dari pairing sampai commit |
+| [Mode skrip](docs/skrip.md) | `griphub -p` untuk skrip dan CI: pilihan, keluaran JSON, kode keluar |
+| [Privasi](docs/privasi.md) | Ke mana kodemu dikirim, dan yang disimpan di perangkatmu |
+| [Batas keamanan](docs/keamanan.md) | Yang dijaga, dan yang tidak bisa dijamin |
+
+| Untuk mengembangkan | |
+|---|---|
+| [Rancangan](projectghc.md) | Rancangan awal produk, dan [yang sekarang berbeda](projectghc.md#yang-sekarang-berbeda) |
+| [Temuan](docs/temuan.md) | Hasil uji biaya nyata, kecepatan, dan pembanding model |
+| Rencana [Tahap 1](docs/rencana-tahap-1.md), [2](docs/rencana-tahap-2.md), [3](docs/rencana-tahap-3.md), dan [Nempel](docs/rencana-nempel.md) | Yang dikerjakan di setiap tahap beserta buktinya |
+| [App](app/README.md), [layanan server](packages/server/README.md), [link](packages/link/README.md) | Susunan kodenya |
+| [`riset`](riset) | Bedah CLI lain per Desember 2026. Catatan saat itu, tidak diperbarui |
+
+## Skrip pemeriksa
+
+Ketiganya berdiri sendiri, menyebut perkiraan biaya dulu, dan menunggu persetujuan. `cek-biaya.mjs` dan `cek-alir.mjs` menanyakan kunci API di kolom tersembunyi dan tidak pernah menulisnya ke disk; `banding.mjs` memakai `griphub` yang sudah login. Unduh, lalu jalankan, misalnya:
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/seseegy/ghc/main/cek-biaya.mjs
 node cek-biaya.mjs
 ```
 
-Skrip menanyakan API key di kolom tersembunyi, menunjukkan perkiraan biaya, lalu menunggu persetujuan. Kunci tidak pernah ditulis ke disk. `Ctrl+C` menghentikan kapan saja dan hasil yang sudah ada tetap ditampilkan. Pilihan lain: `--jumlah 10`, `--lanjut 24` (24 sudah cocok, kirim sisanya saja), `--model <id>`.
+| Skrip | Yang diperiksa |
+|---|---|
+| `cek-biaya.mjs` | Perkiraan biaya dicocokkan dengan log router pada 50 permintaan kecil. Pilihan: `--jumlah 10`, `--lanjut 24` (24 sudah cocok, kirim sisanya), `--model <id>` |
+| `cek-alir.mjs` | Kapan setiap potongan jawaban tiba dari router, bila jawaban muncul sekaligus di akhir. Empat permintaan kecil; yang ditampilkan hanya waktu, jumlah, dan jenis kejadian |
+| `banding.mjs` | Router Pintar dibandingkan dengan satu model tetap pada enam tugas kecil, di folder sementara. Berhenti di 2 kredit; ubah dengan `--batas 1` atau `--tugas 3` |
 
-Skrip berhenti berdasarkan pemakaian nyata, dan angka "Paling buruk" memuat satu permintaan sepenuh konteks model. Tidak ada cara memastikan lebih rendah dari itu sebelum router menghitung.
-
-## Cek apakah jawaban mengalir
-
-Kalau jawaban atau proses berpikir muncul sekaligus di akhir, skrip ini mengukur kapan setiap potongan tiba dari router, jadi terlihat apakah alirannya ditahan sebelum sampai ke `griphub`. Empat permintaan kecil, dengan biaya yang disebut dulu sebelum disetujui:
-
-```bash
-curl -fsSLO https://raw.githubusercontent.com/seseegy/ghc/main/cek-alir.mjs
-node cek-alir.mjs
-```
-
-Yang ditampilkan hanya waktu, jumlah, dan jenis kejadian, tanpa kunci atau isi jawaban.
-
-## Bandingkan Router Pintar dengan satu model tetap
-
-Enam tugas coding kecil dikerjakan dua kali, dengan Router Pintar dan dengan satu model tetap, lalu hasilnya diperiksa dengan tes yang tidak ditunjukkan ke agent. Memakai `griphub` yang sudah login:
-
-```bash
-curl -fsSLO https://raw.githubusercontent.com/seseegy/ghc/main/banding.mjs
-node banding.mjs
-```
-
-Perkiraan biaya tampil dulu dan skrip bertanya sebelum mulai. Bawaannya berhenti di 2 kredit menurut pemakaian nyata; ubah dengan `--batas 1`, atau kurangi tugasnya dengan `--tugas 3`. Semuanya di folder sementara, jadi proyekmu tidak disentuh.
+`Ctrl+C` menghentikan kapan saja. Skrip berhenti berdasarkan pemakaian nyata, jadi satu permintaan yang sudah terkirim bisa melewati batasnya.
 
 ## Isi repo
 
 | Folder | Isi |
 |---|---|
 | `packages/core` | Akun, tarif, model, izin, titik simpan, batas kredit, dan Router Pintar. Tanpa tampilan, tanpa paket luar |
-| `packages/link` | Menyambung dengan agent GripHub di server dan app di HP: protokol, SSH, serah terima chat. Tanpa tampilan |
-| `packages/server` | Layanan yang menjalankan chat di server dan melayani HP |
 | `packages/cli` | Layar chat, mode skrip, perintah terminal, dan teks Indonesia dan Inggris. pi dipakai sebagai mesin agent |
-| `app` | App Android, ditulis dengan Flutter; lihat [app/README.md](app/README.md) |
+| `packages/server` | Layanan yang menjalankan chat di server dan melayani HP |
+| `packages/link` | Protokol app, dan sambungan ke agent GripHub di server: SSH dan serah terima chat. Tanpa tampilan |
+| `app` | App Android, ditulis dengan Flutter |
+| `nempel` | Bentuk-bentuk Nempel, satu sumber untuk app dan terminal. Setelah mengubahnya: `npm run nempel` |
 | `test` | Router tiruan, terminal tiruan, daftar kasus perintah, dan tes ujung ke ujung |
 | `rilis` | Paket yang dipasang `pasang.sh`, dibuat `npm run rilis` |
-| `docs` | Rencana dan daftar periksa [Tahap 1](docs/rencana-tahap-1.md), [Tahap 2](docs/rencana-tahap-2.md), dan [Tahap 3](docs/rencana-tahap-3.md), serta [Nempel](docs/rencana-nempel.md), [panduan](docs/panduan.md), [temuan](docs/temuan.md), [batas keamanan](docs/keamanan.md), dan [privasi](docs/privasi.md) |
-| `nempel` | Bentuk-bentuk Nempel, satu sumber untuk app dan terminal. Setelah mengubahnya: `npm run nempel` |
 
 ## Mengerjakan
 
 ```bash
+npm ci --ignore-scripts
 npm run check          # tipe, pemindaian rahasia, bangun, semua tes
 npm run policy:score   # berbahaya yang lolos dan aman yang ditanya
 npm run bench          # kecepatan buka di mesin ini
+npm run nempel         # data bentuk Nempel untuk app dan terminal
 npm run rilis          # menyusun paket untuk pasang.sh
 ```
 
-Tes tidak menghubungi internet dan tidak memakai kredit. Versi pi dikunci di `packages/cli/package.json`; naik versi hanya setelah semua tes lulus.
+Tes tidak menghubungi internet dan tidak memakai kredit. Versi pi dikunci di `packages/cli/package.json`; naik versi hanya setelah semua tes lulus. Cara menguji dan merilis app ada di [app/README.md](app/README.md).
+
+**Versi baru `griphub`:** naikkan versinya di `packages/cli/package.json` dan `package-lock.json`, tulis yang terasa oleh pengguna di `packages/cli/src/news.ts`, lalu `npm run rilis`. `pasang.sh` dan `griphub update` mengambilnya dari `main`. `docs/panduan.md` ikut di paketnya, jadi perubahannya sampai ke pengguna bersama versi berikutnya.
 
 ## Melaporkan celah keamanan
 
